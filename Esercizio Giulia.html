@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
+
+    <!-- le classi vanno sempre scritte nell'head
+     Se voglio aprire la finestra dei comandi e Command+shift+p -->
+    <!-- Command A seleziono tutto, (Command+shift+P) reindent lines (indentazione) e allineerà tutte le scritte in maniera corretta -->
+
+    <!-- gsap libreria di animazioni -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- gsap scroll trigger CDN animazioni allo scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://assets.incode.it/gsap-business/minified/SplitText.min.js"></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js" integrity="sha512-uOtp2vx2X/5+tLBEf5UoQyqwAkFZJBM5XwGa7BfXDnWR+wdpRvlSVzaIVcRe3tGNsStu6UMDCeXKEnr4IBT8gA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js" integrity="sha512-uOtp2vx2X/5+tLBEf5UoQyqwAkFZJBM5XwGa7BfXDnWR+wdpRvlSVzaIVcRe3tGNsStu6UMDCeXKEnr4IBT8gA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- LOTTIE per animzioni -->
+
+    <!-- Font di google, preso dal sito su get font< embed code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<style>
+/* Font generale per tutti i titoli */
+    #static .title, #relative .title, #absolute .title {    
+        font-size: 5vw;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: bold;
+        line-height: 1.1;
+    }
+    
+/* Personalizzazione specifica per Absolute (Uppercase) */   
+    #absolute .title {
+        font-weight: 900;
+        text-transform: uppercase; /* vuol dire tutto maiuscolo */
+    }
+
+ /* Stile per i sottotitoli spiegazione */
+    .text-xl {
+        font-weight: 400;
+        opacity: 0.9;
+    }
+
+</style>
+</head>
+<body>
+   <nav class="fixed top-0 left-0 w-full p-5 z-50 flex justify-between font-bold mix-blend-difference text-white">
+        <div>NON MI RICORDO MAI COSA VOGLIONO DIRE</div>
+        <div class="flex gap-4">
+            <a href="#static">STATIC</a>
+            <a href="#relative">RELATIVE</a>
+            <a href="#absolute">ABSOLUTE</a>
+        </div>
+    </nav>
+
+    <main>
+<section id="static" class="h-screen flex items-center justify-center bg-blue-600 text-yellow-300">
+        <div class="title text-center">
+         <div>STATIC? sta fermo quindi?</div>
+             <div class="text-xl mt-4">È il valore di default. L'elemento segue il
+                <br>flusso naturale della pagina e non accetta spostamenti.</div>
+        </div>
+        </section>
+
+        <section id="relative" class="h-screen flex items-center justify-center bg-lime-400 text-pink-600"> 
+         <div class="title text-center">
+            <div>RELATIVE? relativo a cosa?</div>
+            <div class="text-xl mt-4">L'elemento resta nel flusso, ma può essere spostato
+                <br>rispetto alla sua posizione originale senza disturbare gli altri.</div>
+         </div>
+        </section>
+
+        <section id="absolute" class="h-screen flex items-center justify-center bg-blue-500 text-orange-400">
+            <div class="title text-center">
+                <div>ABSOLUTE? non ho ancora capito sinceramente</div>
+                <div class="text-xl mt-4 uppercase">L'elemento viene rimosso dal flusso e si posiziona
+                    <br>rispetto al primo contenitore padre non statico.</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ogni volta che ho un nome con la ( in javascript sto eseguendo un comando, gsap.from(), ".title" e poi {seguito da alcune caratteristiche che ci ineteressano} sono 3 parametri -->
+     <!-- GSAP + CSS cosa voglio animare + come voglio animarlo -->
+    <!-- è una chiamata, scrivo split e le caratteristiche per poi chiamare solo split 1 e non tutto -->
+    
+   <script>
+  gsap.registerPlugin(ScrollTrigger);
+
+    // 1. STATIC
+    gsap.from("#static .title", { 
+        opacity: 0, 
+        y: 50,
+        duration: 1, 
+        scrollTrigger: {
+            trigger: "#static", 
+            start: "top top",   // Si blocca appena tocca la cima
+            end: "+=1000",      // Resta ferma per 1000px
+            pin: true,          
+            scrub: 1,           
+            markers: false
+        }
+    });
+
+    // 2. RELATIVE
+    gsap.from("#relative .title", { 
+        x: -200, 
+        opacity: 0, 
+        duration: 1, 
+        scrollTrigger: {
+            trigger: "#relative",
+            start: "top top",   
+            end: "+=1000",      
+            pin: true,          
+            scrub: 1,           
+            markers: false
+        }
+    });
+
+    // 3. ABSOLUTE
+    gsap.from("#absolute .title", { 
+        scale: 2, 
+        opacity: 0, 
+        duration: 1, 
+        scrollTrigger: {
+            trigger: "#absolute",
+            start: "top top",   
+            end: "+=1000",      
+            pin: true,          
+            scrub: 1,           
+            markers: false
+        }
+    });
+    </script>
+</body>
+</html>
+
+
+<!-- 
+command+shift+7 per creare o per togliere i commenti 
+flex serve per allineare gli elementi figli in orizzontale
+items-center per allineare gli elementi figli in verticale
+justify-center per centrare gli elementi figli orizzontalmente 
+font-bold per rendere il testo in grassetto
+border-red-500 per dare il colore rosso al bordo
+border-4 per dare lo spessore del bordo 
+div class serve per creare un contenitore
+h-screen per dare l'altezza dello schermo
+vw per dare la grandezza del font in base alla larghezza della finestra
+l'allineamento degli elementi ha un senso ben preciso per trovare gli elementi 
+command+shift+b per aprire il browser
+ricordati principalmente i funzionamenti generali 
+gsap aiuta a creare animazioni senza scrivere troppo codice di javascript
+tailwindcss aiuta a creare stili senza scrivere troppo codice di css
+
+per far animare solo alcune cose devo mettere l'id sulla section del css dove c'è l'elemento 
+per avere tot animazioni lo scrivo anche nella gsap #section -->
+
+<!-- splitext -->
